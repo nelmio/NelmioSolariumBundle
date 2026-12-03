@@ -22,6 +22,7 @@ use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 use Symfony\Component\DependencyInjection\Reference;
+use Symfony\Component\EventDispatcher\ScopedEventDispatcher;
 
 /**
  * @author Igor Wiedler <igor@wiedler.ch>
@@ -49,6 +50,8 @@ final class NelmioSolariumExtension extends Extension
 
         // Configure the Solarium endpoints
         $endpointReferences = $this->configureEndpoints($config['endpoints'], $container);
+
+        $eventDispatcherId = $this->configureEventDispatcher($container);
 
         $clients = [];
         foreach ($config['clients'] as $name => $clientOptions) {
@@ -101,7 +104,7 @@ final class NelmioSolariumExtension extends Extension
 
             $clientDefinition->setArguments([
                 new Reference($adapterName),
-                new Reference('event_dispatcher'),
+                new Reference($eventDispatcherId),
                 $options,
             ]);
 
@@ -154,6 +157,19 @@ final class NelmioSolariumExtension extends Extension
         }
 
         return $endpointReferences;
+    }
+
+    private function configureEventDispatcher(ContainerBuilder $container): string
+    {
+        if (!class_exists(ScopedEventDispatcher::class)) {
+            return 'event_dispatcher';
+        }
+
+        $eventDispatcherId = 'nelmio_solarium.event_dispatcher';
+        $container->register($eventDispatcherId, ScopedEventDispatcher::class)
+            ->setArguments([new Reference('event_dispatcher')]);
+
+        return $eventDispatcherId;
     }
 
     private function configureLoggerForClient(string $clientName, ContainerBuilder $container): void
