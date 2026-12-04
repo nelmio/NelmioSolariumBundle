@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Security
 
 
+## [v6.1.1](https://github.com/nelmio/NelmioSolariumBundle/releases/tag/v6.1.1) - 2026-12-04
+### Fixed
+- fixed the Symfony 8.2 deprecation about adding listeners at runtime to the compiled `event_dispatcher`: on Symfony 8.2+ the Solarium clients now use a new `nelmio_solarium.event_dispatcher` service, a `ScopedEventDispatcher` wrapping `event_dispatcher` (#143)
+
+## [v6.1.0](https://github.com/nelmio/NelmioSolariumBundle/releases/tag/v6.1.0) - 2026-08-21
+### Added
+- support for Solarium 7 (#142)
+
 ## [v6.0.0](https://github.com/nelmio/NelmioSolariumBundle/releases/tag/v6.0.0) - 2025-12-16
 ### Added
 - strict types declaration to all PHP files (add missing types, declare strict types and some improvements #140)
@@ -20,6 +28,31 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 - marked classes as final: Nelmio\SolariumBundle\DependencyInjection\Configuration, Nelmio\SolariumBundle\DependencyInjection\NelmioSolariumExtension, Nelmio\SolariumBundle\Logger (add missing types, declare strict types and some improvements #140)
 - removed support for PHP 8.1 (#140)
+
+## [v5.2.0](https://github.com/nelmio/NelmioSolariumBundle/releases/tag/v5.2.0) - 2025-10-19
+### Changed
+- moved the service configuration from XML to PHP format; this avoids deprecation notices on Symfony 7.4 and is required for Symfony 8 compatibility (#137)
+- removed support for PHP < 8.1 (#136)
+- removed support for Solarium < 6.4.1 (#136)
+- removed support for Symfony 5.4, 6.2, 6.3, 7.0, 7.1 and 7.2 (#136)
+
+## [v5.1.1](https://github.com/nelmio/NelmioSolariumBundle/releases/tag/v5.1.1) - 2025-02-25
+### Fixed
+- fixed the Symfony 7.1 deprecation notice by extending `Symfony\Component\DependencyInjection\Extension\Extension` instead of the internal `Symfony\Component\HttpKernel\DependencyInjection\Extension` (#132)
+
+## [v5.1.0](https://github.com/nelmio/NelmioSolariumBundle/releases/tag/v5.1.0) - 2023-11-29
+### Added
+- support for Symfony 7 (#130)
+- documentation for the load balancer plugin (#129)
+
+## [v5.0.2](https://github.com/nelmio/NelmioSolariumBundle/releases/tag/v5.0.2) - 2023-06-06
+### Fixed
+- fixed deprecations about missing return types for `NelmioSolariumExtension::load()` and `Logger::collect()` (#128)
+
+## [v5.0.1](https://github.com/nelmio/NelmioSolariumBundle/releases/tag/v5.0.1) - 2023-04-20
+### Changed
+- removed support for Symfony 4.4, 5.3, 6.0 and 6.1 (#123, #125)
+- removed support for Solarium < 6.2 (#125)
 
 ## [v5.0.0](https://github.com/nelmio/NelmioSolariumBundle/releases/tag/v5.0.0) - 2021-11-16
 ### Added
